@@ -1,0 +1,138 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+/* ── PAC Design System Palette ───────────────────────────────────────── */
+:root {
+  --bg-primary:       #0B1220;
+  --bg-card:          #131C28;
+  --border-color:     #253448;
+  --primary-blue:     #2563EB;
+  --status-green:     #22C55E;
+  --status-amber:     #F59E0B;
+  --status-red:       #EF4444;
+  --text-white:       #FFFFFF;
+  --text-gray:        #94A3B8;
+  --text-muted:       #64748B;
+  --sidebar-width:    260px;
+  --sidebar-collapsed: 68px;
+  --topbar-height:    60px;
+}
+
+/* ── Base Reset ───────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-color: #0B1220;
+  color: #FFFFFF;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── Scrollbars ───────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #0B1220; }
+::-webkit-scrollbar-thumb { background: #253448; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #3B82F6; }
+
+::selection { background: rgba(37, 99, 235, 0.35); color: #FFFFFF; }
+
+:focus-visible {
+  outline: 2px solid #2563EB;
+  outline-offset: 1px;
+}
+
+.font-mono { font-family: 'JetBrains Mono', monospace; }
+
+/* ── Enterprise Cards ─────────────────────────────────────────────────── */
+.pac-card {
+  background: #131C28;
+  border: 1px solid #253448;
+  border-radius: 8px;
+  padding: 18px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pac-card-hover:hover {
+  border-color: rgba(37, 99, 235, 0.5);
+  box-shadow: 0 4px 20px rgba(11, 18, 32, 0.6);
+}
+
+/* ── App Shell Layout Grid ────────────────────────────────────────────── */
+.app-shell {
+  display: grid;
+  grid-template-rows: var(--topbar-height) 1fr;
+  grid-template-columns: var(--sidebar-width) 1fr;
+  grid-template-areas:
+    "topbar  topbar"
+    "sidebar content";
+  height: 100vh;
+  overflow: hidden;
+}
+
+.app-shell.sidebar-collapsed {
+  grid-template-columns: var(--sidebar-collapsed) 1fr;
+}
+
+.app-shell-topbar  { grid-area: topbar; }
+.app-shell-sidebar { grid-area: sidebar; overflow-y: auto; }
+.app-shell-content { grid-area: content; overflow-y: auto; background-color: #0B1220; }
+
+/* ── Enterprise Table ─────────────────────────────────────────────────── */
+.pac-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.pac-table th {
+  background: #0D1626;
+  color: #94A3B8;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 10px 14px;
+  border-bottom: 1px solid #253448;
+  white-space: nowrap;
+}
+.pac-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid #1E293B;
+  font-size: 13px;
+  color: #F8FAFC;
+  vertical-align: middle;
+}
+.pac-table tbody tr {
+  transition: background 120ms;
+}
+.pac-table tbody tr:hover { background: rgba(37, 99, 235, 0.08); }
+
+/* ── Animations ───────────────────────────────────────────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-3px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in { animation: fadeIn 0.2s ease-out; }
+
+/* ── MapLibre Overrides ───────────────────────────────────────────────── */
+.maplibregl-ctrl-logo { display: none !important; }
+.maplibregl-ctrl-attrib { display: none !important; }
+.maplibregl-popup-content {
+  background: #131C28 !important;
+  border: 1px solid #253448 !important;
+  color: #FFFFFF !important;
+  border-radius: 8px !important;
+  padding: 14px 18px !important;
+  font-family: 'Inter', sans-serif !important;
+  font-size: 13px !important;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.8) !important;
+}
+.maplibregl-popup-tip { border-top-color: #253448 !important; }

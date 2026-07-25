@@ -21,8 +21,15 @@ htmlcov/
 
 # Local Environment Variables & Secrets
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.example
+
+# Node / Frontend Build Outputs
+node_modules/
+.next/
+dist/
+build/
+out/
 
 # Databases & local logs
 *.db
@@ -33,6 +40,9 @@ pac_neo4j_data/
 pac_neo4j_logs/
 pac_redis_data/
 pac_ml_models_cache/
+celerybeat-schedule*
+backend/celerybeat-schedule*
+
 
 # IDEs and Editors
 .vscode/

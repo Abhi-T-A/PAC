@@ -600,6 +600,8 @@ def pick_district_weighted() -> str:
 
 def seed(conn):
     cur = conn.cursor()
+    cur.execute("TRUNCATE TABLE crime_criminals, crime_victims, crime_mo, crime_dna, crimes, criminals, victims, users CASCADE;")
+    conn.commit()
 
     print("\n[1/6] Creating admin and officer users...")
     from passlib.context import CryptContext
